@@ -58,3 +58,47 @@ Three validation tests were performed:
 - TC03: Missing JSON File Testing
 
 Screenshots are available in the Evidence of My Project folder.
+Task 02 – Service Booking Form
+
+Project Description
+
+Implemented a service booking form in the existing ServiceHub website using HTML, CSS, and JavaScript.
+
+Features Implemented
+
+- Customer name and email input.
+- 10-digit phone number validation.
+- Service selection.
+- Booking date validation.
+- Customer address input.
+- Booking confirmation message.
+
+Validation Testing
+
+- Valid booking details – Passed.
+- Empty required fields – Passed.
+- Invalid phone number – Passed.
+- Past booking date – Passed.
+
+Assumptions and Decisions
+
+- This project is a simulated service booking website.
+- Users can select from the available services.
+- All required fields must be completed.
+- Phone numbers must contain exactly 10 digits.
+- Past booking dates are not accepted.
+- A confirmation message is displayed after successful submission.
+
+Limitations
+
+- No real booking is sent to a company.
+- No online payment system is included.
+- Booking details are not stored in a database.
+- This is a front-end demonstration project.
+
+Tools Used
+
+- HTML
+- CSS
+- JavaScript
+- Visual Studio Code

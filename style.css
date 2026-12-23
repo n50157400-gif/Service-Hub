@@ -117,3 +117,66 @@ button:hover {
         max-width: 320px;
     }
 }
+/* Task 02 - Booking Form */
+
+.booking {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.booking h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 25px;
+}
+
+.booking form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking label {
+    font-weight: bold;
+    color: #172554;
+}
+
+.booking input,
+.booking select,
+.booking textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.booking textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.booking button {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.booking button:hover {
+    background: #172554;
+}
+
+#bookingMessage {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 15px;
+}

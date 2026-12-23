@@ -1,12 +1,6 @@
+// TASK 01 - Load Services
+
 fetch("mock-input.json")
-    .then(response => response.json())
-    .then(services => {
-        console.log("Services Loaded:", services);
-    })
-    .catch(error => {
-        console.log("Error loading services:", error);
-    });
-    fetch("mock-input.json")
     .then(response => {
         if (!response.ok) {
             throw new Error("Unable to load services");
@@ -14,15 +8,14 @@ fetch("mock-input.json")
         return response.json();
     })
     .then(services => {
-
         const container = document.querySelector(".service-container");
+
+        if (!container) return;
 
         container.innerHTML = "";
 
         services.forEach(service => {
-
             const card = document.createElement("div");
-
             card.className = "service-card";
 
             card.innerHTML = `
@@ -36,8 +29,58 @@ fetch("mock-input.json")
             container.appendChild(card);
         });
 
-        console.log("24 Services Displayed Successfully!");
+        console.log("Services Loaded Successfully!");
     })
     .catch(error => {
-        console.log("Error:", error);
+        console.log("Error loading services:", error);
     });
+
+
+// TASK 02 - Booking Form
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const bookingForm = document.getElementById("bookingForm");
+
+    if (!bookingForm) {
+        console.error("Booking form not found!");
+        return;
+    }
+
+    bookingForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const customerName = document.getElementById("customerName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const service = document.getElementById("service").value;
+        const bookingDate = document.getElementById("bookingDate").value;
+        const address = document.getElementById("address").value.trim();
+
+        const bookingMessage = document.getElementById("bookingMessage");
+
+        if (!customerName || !email || !phone || !service || !bookingDate || !address) {
+            bookingMessage.style.color = "red";
+            bookingMessage.textContent = "Please fill in all fields.";
+            return;
+        }
+
+        const today = new Date().toISOString().split("T")[0];
+
+        if (bookingDate < today) {
+            bookingMessage.style.color = "red";
+            bookingMessage.textContent = "Please select a valid future date.";
+            return;
+        }
+
+        bookingMessage.style.color = "green";
+
+        bookingMessage.textContent =
+            "Booking submitted successfully! Thank you, " + customerName + ".";
+
+        bookingForm.reset();
+
+    });
+
+});

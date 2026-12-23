@@ -44,5 +44,45 @@
 </section>
 
     <script src="script.js"></script>
+    <section class="booking">
+    <h2>Book Your Service</h2>
+
+    <form id="bookingForm">
+
+        <label>Customer Name</label>
+        <input type="text" id="customerName"
+               placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email"
+               placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+               placeholder="Enter your phone number"
+               pattern="[0-9]{10}" required>
+
+        <label>Select Service</label>
+        <select id="service" required>
+            <option value="">Choose a service</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Computer Repair">Computer Repair</option>
+            <option value="Technical Support">Technical Support</option>
+        </select>
+
+        <label>Booking Date</label>
+        <input type="date" id="bookingDate" required>
+
+        <label>Address</label>
+        <textarea id="address"
+                  placeholder="Enter your address"
+                  required></textarea>
+
+        <button type="submit">Confirm Booking</button>
+
+    </form>
+
+    <p id="bookingMessage"></p>
+</section>
 </body>
 </html>
