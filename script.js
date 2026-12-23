@@ -1,6 +1,5 @@
 // TASK 01 - Load Services
-
-fetch("mock-input.json")
+fetch("http://localhost:3000/services")
     .then(response => {
         if (!response.ok) {
             throw new Error("Unable to load services");

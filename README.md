@@ -102,3 +102,29 @@ Tools Used
 - CSS
 - JavaScript
 - Visual Studio Code
+## Task 03 – Mock API Integration
+
+### Description
+Integrated a local Mock API using JSON Server to load service details dynamically.
+
+### API Endpoint
+http://localhost:3000/services
+
+### Implementation
+- Created db.json using the existing mock service data.
+- Installed JSON Server.
+- Connected the website using JavaScript Fetch API.
+- Successfully loaded 24 service details.
+
+### Assumptions and Decisions
+- Used local mock data because no external API URL was provided.
+- Used JSON Server for API simulation.
+- Kept the existing booking form functionality.
+
+### Validation
+- Verified the API endpoint in the browser.
+- Confirmed that 24 service details were displayed on the website.
+
+### Limitations
+- The API runs locally.
+- Real server deployment and database integration are not included.
