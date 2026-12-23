@@ -1,0 +1,7 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,,,,
+T02,Missing or empty input,,,,
+T03,Constraint violation,,,,
+TC01,JSON data loading,24 services should load,24 services loaded successfully,PASS,TC01_JSON_Loading.png
+TC02,Mobile responsive testing,Service cards should adjust to mobile screen,Service cards displayed vertically,PASS,TC02_Mobile_View.png
+TC03,Missing JSON file,Application should show an error,Failed to fetch error displayed,PASS,TC03_Error_Message.png
