@@ -36,7 +36,6 @@ fetch("http://localhost:3000/services")
 
 
 // TASK 02 - Booking Form
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const bookingForm = document.getElementById("bookingForm");
@@ -46,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    bookingForm.addEventListener("submit", function (event) {
+    bookingForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -73,13 +72,38 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        bookingMessage.style.color = "green";
+        const bookingData = {
+            customerName,
+            email,
+            phone,
+            service,
+            bookingDate,
+            address
+        };
 
-        bookingMessage.textContent =
-            "Booking submitted successfully! Thank you, " + customerName + ".";
+        try {
+            const response = await fetch("http://localhost:3000/bookings", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(bookingData)
+            });
 
-        bookingForm.reset();
+            if (!response.ok) {
+                throw new Error("Booking could not be saved");
+            }
 
+            bookingMessage.style.color = "green";
+            bookingMessage.textContent =
+                "Booking submitted successfully! Thank you, " + customerName + ".";
+
+            bookingForm.reset();
+
+        } catch (error) {
+            bookingMessage.style.color = "red";
+            bookingMessage.textContent = "Booking failed. Please try again.";
+            console.error("Booking error:", error);
+        }
     });
-
 });
