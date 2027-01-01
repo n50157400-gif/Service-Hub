@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         try {
-            const response = await fetch("http://localhost:3000/bookings", {
+            const response = await fetch(const response = await fetch("https://service-hub-api-7vsh.onrender.com/bookings",{
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
