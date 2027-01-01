@@ -168,5 +168,6 @@
                          "price":  207,
                          "available_slot":  "15:30"
                      }
-                 ]
+                 ],
+    "bookings": []
 }
